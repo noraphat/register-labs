@@ -55,6 +55,7 @@ jobs:
           docker compose logs --tail 60 web || true
 
       - name: เก็บหลักฐานไว้ให้ดาวน์โหลด
+        if: always()
         # TODO (7) ชั่วโมงที่ 9 ขั้นที่ 13: เติม if: always() ให้ step นี้
         #          ไม่ใส่ = ตอนเทสต์ fail จะไม่ได้หลักฐานอะไรเลย
         uses: actions/upload-artifact@v4
