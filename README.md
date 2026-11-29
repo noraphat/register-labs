@@ -1,4 +1,4 @@
-# ใบลงมือ ชั่วโมงที่ 7 · git + GitHub: ทำให้โค้ดออกจากเครื่องเราได้
+<img width="709" height="62" alt="image" src="https://github.com/user-attachments/assets/08fbae0c-aec5-45e7-b2b6-dc0d5b5946fd" /><img width="709" height="62" alt="image" src="https://github.com/user-attachments/assets/d3745c9b-1348-48a6-b34c-7473fdd5bc53" /># ใบลงมือ ชั่วโมงที่ 7 · git + GitHub: ทำให้โค้ดออกจากเครื่องเราได้
 
 > **เปิดใบนี้คู่กับจอไว้ตลอดชั่วโมง** ทุกขั้นบนจอมีแถบล่างบอกว่าอยู่ขั้นที่เท่าไรของใบนี้
 > **จบชั่วโมงนี้ได้:** repo ของตัวเองบน GitHub ที่มีชุดเทสต์ 20 ตัวกับเว็บที่มันทดสอบ และมี commit 2 รายการ
@@ -553,7 +553,7 @@ requirements.txt    show_cases.py    tests/
 ```markdown
 # register-lab
 
-ชุดเทสต์อัตโนมัติของระบบสมัครสมาชิก 21 เคส · แก้จากหน้าเว็บ
+ชุดเทสต์อัตโนมัติของระบบสมัครสมาชิก · แก้จากหน้าเว็บ
 
 ## ติดตั้ง
 
