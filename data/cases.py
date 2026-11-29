@@ -37,4 +37,6 @@ CASES = [
     Case("TC14", "pwd_match",    {"password_confirm": "Lab99999"},   "password_confirm", "รหัสผ่านไม่ตรงกัน"),
     Case("TC23", "pwd_len",      {"password": "Lab1234", "password_confirm": "Lab1234"}, "password", "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร"),
     Case("TC24", "required",     {"email": ""},                      "email",            "กรุณากรอกอีเมล"),
+    Case("TC25", "name_chars",   {"last_name": "ใจดี9"}, "last_name",          "กรอกได้เฉพาะภาษาไทย"),
+
 ]
