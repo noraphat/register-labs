@@ -1,0 +1,22 @@
+.git
+**/.DS_Store
+# ชุดเทสต์ไม่ต้องเข้า image
+tests/
+data/
+conftest.py
+pytest.ini
+requirements.txt
+show_cases.py
+test-results/
+.venv/
+**/__pycache__/
+# ของที่ใช้ตอน build/run ไม่ใช่ตอน serve
+db/
+.github/
+*.md
+.env
+# รูปที่คนอัปโหลด ไม่ต้องเข้า image
+app/uploads/*
+!app/uploads/.htaccess
+!app/uploads/index.html
+app/config.php

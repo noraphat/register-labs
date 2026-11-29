@@ -1,0 +1,12 @@
+# Uploaded files are data, never code.
+Options -Indexes -ExecCGI
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pl .py .cgi
+RemoveType .php .phtml .phar
+<IfModule mod_php.c>
+</IfModule>
+<IfModule mod_php7.c>
+</IfModule>
+<FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh|html?|svg|js)$">
+  Require all denied
+</FilesMatch>
+Header set X-Content-Type-Options nosniff

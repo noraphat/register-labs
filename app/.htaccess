@@ -1,0 +1,9 @@
+# Register lab on shared hosting (Apache).
+Options -Indexes
+DirectoryIndex index.php
+
+# code, data and instructor material are never served
+RedirectMatch 404 "/(_core|_private|sql|tools|tests)(/|$)"
+RedirectMatch 404 "/(config|config\.sample)\.php$"
+RedirectMatch 404 "/(v[1-5]|web)/version\.php$"
+RedirectMatch 404 "\.(md|sql|py|sh|css\.map)$"

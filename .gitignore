@@ -1,0 +1,20 @@
+# ของที่เป็นของเครื่องเรา ไม่ใช่ของโปรเจกต์
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+
+# ของที่สร้างใหม่ได้ทุกเมื่อ
+test-results/
+*.png
+!data/files/*.png
+
+# รูปที่คนสมัครอัปโหลดเข้ามา เป็นข้อมูลของผู้ใช้ ไม่ใช่โค้ด
+app/uploads/*
+!app/uploads/.htaccess
+!app/uploads/index.html
+
+# ความลับ ห้ามขึ้น git เด็ดขาด
+.env
+app/config.php

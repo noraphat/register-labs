@@ -1,0 +1,40 @@
+# เว็บ 1 ก้อน + ฐานข้อมูล 1 ก้อน · สั่ง "docker compose up -d --wait" แล้วเปิด http://localhost:8080/
+name: register-lab
+
+services:
+  web:
+    build: .
+    image: ${IMAGE_NAME:-register-lab}:${IMAGE_TAG:-local}
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-register_lab}
+      DB_USER: ${DB_USER:-register_lab}
+      DB_PASSWORD: ${DB_PASSWORD:-lab-only-password}
+      # ว่าง = ปิดโหมดผู้สอนบนหน้า data/
+      ADMIN_KEY: ${ADMIN_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-register_lab}
+      MYSQL_USER: ${DB_USER:-register_lab}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-lab-only-password}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-lab-only-root-password}
+    volumes:
+      # ไฟล์ใน db/ ถูกรันเรียงตามชื่อ ตอนสร้างฐานข้อมูลครั้งแรกเท่านั้น
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  db-data:
