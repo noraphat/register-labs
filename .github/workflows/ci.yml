@@ -6,6 +6,8 @@ name: CI - รันชุดเทสต์
 on:
   workflow_dispatch:
   push:
+    branches: [main]
+  pull_request:
   # TODO (1) ชั่วโมงที่ 9 ขั้นที่ 4: เติม push: ให้มันรันเองทุกครั้งที่เรา push
   # TODO (2) ชั่วโมงที่ 11 ขั้นที่ 1: เติม pull_request: ให้มันรันตอนเปิด PR
 
