@@ -1,8 +1,8 @@
 <?php
-// Server rules in place (terms, roster, mule). Login still broken.
+// Login fixed, but an old validator came back with it: only the symbol check on names survived.
 return [
-    'name' => 'v3',
-    'ui' => ['sid_len', 'sid_digits', 'name_thai', 'name_chars', 'image_type', 'phone_len', 'terms'],
-    'api' => ['sid_len', 'sid_digits', 'name_thai', 'name_chars', 'image_type', 'phone_len', 'terms', 'roster', 'mule'],
-    'login_ok' => false,
+    'name' => 'v4',
+    'ui' => ['name_chars', 'terms'],
+    'api' => ['name_chars', 'terms', 'roster', 'mule'],
+    'login_ok' => true,
 ];
