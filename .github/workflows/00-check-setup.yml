@@ -1,0 +1,40 @@
+# ไฟล์นี้ไม่ได้รันเทสต์ มันมีหน้าที่เดียวคือบอกว่า "เราใส่ค่าที่ต้องใส่ครบหรือยัง"
+# กดรันเองได้จากหน้า Actions ของ repo ตัวเอง (ปุ่ม Run workflow)
+# หมายเหตุ: ไฟล์นี้ไม่พิมพ์ค่าของ secret ออกมา มันเช็กแค่ว่า "ว่าง" หรือ "ไม่ว่าง"
+name: 00 - เช็กว่าตั้งค่าครบหรือยัง
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: เช็ก secrets ที่ชั่วโมงที่ 12 ต้องใช้
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          DROPLET_HOST: ${{ secrets.DROPLET_HOST }}
+          DROPLET_USER: ${{ secrets.DROPLET_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          missing=0
+          check_one () {
+            if [ -z "$2" ]; then
+              echo "ไม่ผ่าน  $1  ยังไม่ได้ใส่ -> Settings > Secrets and variables > Actions"
+              missing=1
+            else
+              echo "ผ่าน    $1  ตั้งแล้ว"
+            fi
+          }
+          check_one DOCKERHUB_USERNAME "$DOCKERHUB_USERNAME"
+          check_one DOCKERHUB_TOKEN    "$DOCKERHUB_TOKEN"
+          check_one DROPLET_HOST       "$DROPLET_HOST"
+          check_one DROPLET_USER       "$DROPLET_USER"
+          check_one SSH_PRIVATE_KEY    "$SSH_PRIVATE_KEY"
+          echo "-----"
+          if [ "$missing" = "1" ]; then
+            echo "ยังไม่ครบ ชั่วโมงที่ 12 จะ deploy ไม่ได้"
+            exit 1
+          fi
+          echo "ครบแล้ว พร้อมทำชั่วโมงที่ 12"

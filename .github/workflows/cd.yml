@@ -1,0 +1,41 @@
+# CD = ของที่ผ่านประตูของชั่วโมงที่ 11 แล้ว ถูกส่งขึ้นเครื่องปลายทางให้เอง โดยเราไม่ต้องแตะ terminal
+# 3 ช่วงของชั่วโมงที่ 12:  สร้าง image ในเครื่องเช่า -> ส่งขึ้น Docker Hub -> Droplet ดึงไปรัน
+# ไฟล์นี้ยังไม่ถูกปลุกเหมือน ci.yml ตอนเช้า และยังเติมไม่ครบ 4 ช่อง
+name: CD - ส่งขึ้น Droplet
+
+on:
+  workflow_dispatch:
+  # TODO (1) ชั่วโมงที่ 12 ขั้นที่ 15: เติม  push:  กับ  branches: [main]
+  #          ช่องนี้อยู่บนสุดของไฟล์ แต่เป็นช่องที่เติม "ท้ายสุด" ด้วยเหตุผล
+  #          ก่อนถึงขั้นที่ 15 เราอยากกดรันเองเพื่อดูผลทีละขั้น ไม่ใช่ให้มันรันเองตั้งแต่ยังไม่เสร็จ
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: เอาโค้ดของเราลงมาในเครื่องเช่า
+        uses: actions/checkout@v4
+
+      - name: เข้าสู่ระบบ Docker Hub ด้วย secret
+        # TODO (2) ชั่วโมงที่ 12 ขั้นที่ 8: เปลี่ยน run: ข้างล่างเป็น
+        #          uses: docker/login-action@v4
+        #          พร้อม with: username / password ที่อ่านจาก secrets
+        run: echo "ยังไม่ได้ login"
+
+      - name: สร้าง image แล้วส่งขึ้น Docker Hub
+        # TODO (3) ชั่วโมงที่ 12 ขั้นที่ 9: เติมคำสั่ง docker build กับ docker push
+        #          แปะ 2 ป้าย: ${{ github.sha }} เพื่อบอกว่าเป็นโค้ดตัวไหน  และ  latest เพื่อให้ Droplet ดึงป้ายเดิมได้ทุกครั้ง
+        run: echo "ยังไม่ได้สร้าง image"
+
+  deploy:
+    needs: build-push
+    runs-on: ubuntu-latest
+    steps:
+      - name: เข้า Droplet แล้วสั่งให้ดึง image ใหม่ไปรัน
+        # TODO (4) ชั่วโมงที่ 12 ขั้นที่ 12: เปลี่ยน run: ข้างล่างเป็น
+        #          uses: appleboy/ssh-action@v1.2.5
+        #          พร้อม with: host / username / key ที่อ่านจาก secrets
+        #          แล้ว script: ที่ต่อ 3 คำสั่งด้วย &&  cd /srv/register-g1 && docker compose pull && docker compose up -d
+        #          ต่อด้วย && เพราะอยากให้ up -d ทำงานต่อเมื่อ pull สำเร็จเท่านั้น
+        #          ⚠ เปลี่ยน g1 เป็นเลขกลุ่มของตัวเอง ไม่งั้นจะไป deploy ทับของกลุ่มอื่น
+        run: echo "ยังไม่ได้ deploy"
